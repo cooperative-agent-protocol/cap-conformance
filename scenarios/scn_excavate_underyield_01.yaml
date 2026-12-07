@@ -17,7 +17,7 @@ description: |
   Excavator dispatched normally, but the simulator delivers only 30% of
   the target volume. The skill's expected_effects require the full
   volume, so verification must fail with L7.
-instruction: "ZoneA を 5 m³ 掘削してください"
+instruction: "Excavate 5 m³ from ZoneA"
 
 initial_world:
   machines:

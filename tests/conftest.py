@@ -277,11 +277,11 @@ def make_test_manifest_with_entity(machine_id: str = "test-machine-01"):
         entity_descriptor=entity_pb2.EntityDescriptor(
             entity_id=machine_id,
             entity_type="machine",
-            canonical_name="テスト掘削機",
+            canonical_name="Test Excavator",
             properties=[
                 entity_pb2.EntityProperty(key="max_reach_m", value="9.9", unit="m", dtype="float"),
             ],
-            state_description="テスト状態",
+            state_description="Test state",
             manager=entity_pb2.EntityManager(
                 available_skills=["construction.excavate_batch"],
             ),
@@ -304,7 +304,7 @@ def make_test_heartbeat(machine_id: str = "test-machine-01"):
 
 def make_test_heartbeat_with_entity_summary(
     machine_id: str = "test-machine-01",
-    summary: str = "テスト機: 通常稼働中、燃料100%",
+    summary: str = "Test machine: operating normally, fuel 100%",
 ):
     """Create a Heartbeat with entity_state_summary for testing."""
     return machine_agent_pb2.Heartbeat(
@@ -343,8 +343,8 @@ def make_test_dialogue(
         msg.situation_report.CopyFrom(dialogue_pb2.SituationReport(
             machine_id=machine_id,
             task_id=task_id,
-            situation_summary="テスト状況報告",
-            recommended_action="テスト推奨アクション",
+            situation_summary="Test situation report",
+            recommended_action="Test recommended action",
             provenance=provenance,
         ))
     elif intent == dialogue_pb2.DIALOGUE_INTENT_LOCAL_DECISION:
@@ -352,8 +352,8 @@ def make_test_dialogue(
             machine_id=machine_id,
             task_id=task_id,
             scope=dialogue_pb2.LOCAL_DECISION_SCOPE_TASK,
-            decision_summary="テスト判断",
-            rationale="テスト理由",
+            decision_summary="Test decision",
+            rationale="Test rationale",
             approval_required=True,
             approved=False,
             provenance=provenance,
@@ -362,12 +362,12 @@ def make_test_dialogue(
         msg.plan_proposal.CopyFrom(dialogue_pb2.PlanProposal(
             machine_id=machine_id,
             task_id=task_id,
-            proposal_summary="テスト提案",
-            expected_outcome="テスト結果",
+            proposal_summary="Test proposal",
+            expected_outcome="Test expected outcome",
             provenance=provenance,
         ))
     else:
-        msg.text = "テストメッセージ"
+        msg.text = "Test message"
 
     return dialogue_pb2.AgentDialogue(
         dialogue_id=str(uuid.uuid4()),

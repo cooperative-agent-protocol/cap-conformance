@@ -18,7 +18,7 @@ id: scn_haul_basic_01
 description: |
   Single dump_truck stationed inside the dump zone. Receives a haul
   instruction and the verifier confirms volume_dumped_m3 met.
-instruction: "ZoneDump へ 5 m³ 運搬してください"
+instruction: "Haul 5 m³ to ZoneDump"
 
 initial_world:
   machines:

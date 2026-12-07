@@ -50,12 +50,12 @@ async def test_entity_property_update_propagation(servicer, server, channel):
         descriptor=entity_pb2.EntityDescriptor(
             entity_id=machine_id,
             entity_type="machine",
-            canonical_name="テスト掘削機",
+            canonical_name="Test Excavator",
             properties=[
                 entity_pb2.EntityProperty(key="fuel_percent", value="75.0", unit="%", dtype="float"),
                 entity_pb2.EntityProperty(key="bucket_load_m3", value="0.8", unit="m³", dtype="float"),
             ],
-            state_description="掘削中: 燃料75%, バケット0.8m³",
+            state_description="Excavating: fuel 75%, bucket 0.8 m³",
             updated_at=_now_ts(),
         ),
         update_reason="property_change",
@@ -99,7 +99,7 @@ async def test_entity_interaction_between_objects(servicer, server, channel):
         initiator_entity_id=machine_id,
         target_entity_id="zone_excavation",
         interaction_type="excavate",
-        description="掘削機がゾーンB3で掘削作業を実施",
+        description="Excavator performed excavation work in zone B3",
         timestamp=_now_ts(),
     )
     ih = make_header(sender_id=machine_id, receiver_id="site-agent-01")
@@ -139,7 +139,7 @@ async def test_entity_descriptor_evolution(servicer, server, channel):
     evolved_descriptor = entity_pb2.EntityDescriptor(
         entity_id=machine_id,
         entity_type="machine",
-        canonical_name="テスト掘削機",
+        canonical_name="Test Excavator",
         properties=[
             entity_pb2.EntityProperty(key="max_reach_m", value="9.9", unit="m", dtype="float"),
         ],
@@ -147,14 +147,14 @@ async def test_entity_descriptor_evolution(servicer, server, channel):
             entity_pb2.EntitySubObject(
                 sub_obj_id="bucket",
                 sub_obj_type="attachment",
-                description="バケット",
+                description="Bucket",
                 properties=[
                     entity_pb2.EntityProperty(key="capacity_m3", value="0.8", unit="m³", dtype="float"),
                     entity_pb2.EntityProperty(key="wear_percent", value="15.0", unit="%", dtype="float"),
                 ],
             ),
         ],
-        state_description="自己改善: バケット摩耗度15%を検出",
+        state_description="Self-improvement: detected 15% bucket wear",
         updated_at=_now_ts(),
     )
     update = entity_pb2.EntityStateUpdate(

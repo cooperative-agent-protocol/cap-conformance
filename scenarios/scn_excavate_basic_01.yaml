@@ -15,7 +15,7 @@ id: scn_excavate_basic_01
 description: |
   Single excavator, one excavation zone, no obstacles. Tests the
   happy-path construction.excavate_batch flow end to end.
-instruction: "ZoneA を 5 m³ 掘削してください"
+instruction: "Excavate 5 m³ from ZoneA"
 
 initial_world:
   machines:

@@ -25,7 +25,7 @@ description: |
   Excavator excavates ZoneSrc; dump truck (already parked at ZoneDump)
   hauls/dumps the same volume. Single dispatch produces 2 concurrent
   tasks; both must complete cleanly.
-instruction: "ZoneSrc から 5 m³ 掘削して ZoneDump に運搬してください"
+instruction: "Excavate 5 m³ from ZoneSrc and haul it to ZoneDump"
 
 initial_world:
   machines:

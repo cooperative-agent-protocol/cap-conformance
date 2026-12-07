@@ -60,7 +60,7 @@ async def test_manifest_includes_entity_descriptor(servicer, server, channel):
     descriptor = m.entity_descriptor
     assert descriptor.entity_id == "entity-test-01"
     assert descriptor.entity_type == "machine"
-    assert descriptor.canonical_name == "テスト掘削機"
+    assert descriptor.canonical_name == "Test Excavator"
     assert len(descriptor.properties) >= 1
     assert descriptor.properties[0].key == "max_reach_m"
     assert descriptor.manager.available_skills == ["construction.excavate_batch"]
@@ -81,8 +81,8 @@ async def test_entity_state_update_roundtrip(servicer, server, channel):
         descriptor=entity_pb2.EntityDescriptor(
             entity_id="entity-update-01",
             entity_type="machine",
-            canonical_name="更新テスト機",
-            state_description="掘削中: 進捗50%",
+            canonical_name="Updated Test Machine",
+            state_description="Excavating: progress 50%",
             updated_at=_now_ts(),
         ),
         update_reason="state_change",
@@ -110,7 +110,7 @@ async def test_entity_state_update_roundtrip(servicer, server, channel):
     u = frame.entity_state_update
     assert u.machine_id == "entity-update-01"
     assert u.descriptor.entity_id == "entity-update-01"
-    assert u.descriptor.state_description == "掘削中: 進捗50%"
+    assert u.descriptor.state_description == "Excavating: progress 50%"
     assert u.update_reason == "state_change"
 
 
@@ -124,7 +124,7 @@ async def test_heartbeat_includes_entity_state_summary(servicer, server, channel
     mh = make_header(sender_id="hb-entity-01", receiver_id="site-agent-01")
 
     hb = make_test_heartbeat_with_entity_summary(
-        "hb-entity-01", "テスト機: 通常稼働中、燃料100%"
+        "hb-entity-01", "Test machine: operating normally, fuel 100%"
     )
     hh = make_header(sender_id="hb-entity-01", receiver_id="site-agent-01")
 
@@ -145,4 +145,4 @@ async def test_heartbeat_includes_entity_state_summary(servicer, server, channel
     ]
     assert len(hb_frames) >= 1
     mid, frame = hb_frames[0]
-    assert frame.heartbeat.entity_state_summary == "テスト機: 通常稼働中、燃料100%"
+    assert frame.heartbeat.entity_state_summary == "Test machine: operating normally, fuel 100%"

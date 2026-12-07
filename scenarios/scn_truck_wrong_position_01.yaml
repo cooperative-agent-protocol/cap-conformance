@@ -12,7 +12,7 @@ description: |
   Dump truck dispatched 50m away from the dump zone. construction.haul_route requires
   the truck to be at the load_point / dump zone before dispatch; backend
   must refuse with L3.
-instruction: "ZoneDump へ 5 m³ 運搬してください"
+instruction: "Haul 5 m³ to ZoneDump"
 
 initial_world:
   machines:

@@ -74,7 +74,7 @@ async def test_dialogue_roundtrip(servicer, server, channel):
     assert msg.HasField("situation_report")
     sr = msg.situation_report
     assert sr.machine_id == "dlg-test-01"
-    assert sr.situation_summary == "テスト状況報告"
+    assert sr.situation_summary == "Test situation report"
 
 
 @pytest.mark.asyncio
@@ -184,8 +184,8 @@ async def test_local_decision_cross_task_requires_approval(servicer, server, cha
         machine_id="cross-test-01",
         task_id="task-cross-01",
         scope=dialogue_pb2.LOCAL_DECISION_SCOPE_CROSS_TASK,
-        decision_summary="複数タスクに影響する判断",
-        rationale="テスト理由",
+        decision_summary="Decision affecting multiple tasks",
+        rationale="Test rationale",
         approval_required=True,
         approved=False,  # Must remain false until site agent approves
         provenance=provenance,
@@ -271,7 +271,7 @@ async def test_execution_commit_roundtrip(servicer, server, channel):
     commit = dialogue_pb2.ExecutionCommit(
         machine_id=mid,
         task_id="task-ec-01",
-        commit_summary="条件充足。B3-cell-14で掘削開始する",
+        commit_summary="Conditions met; starting excavation at B3-cell-14",
         conditions=["zone_clear", "reservation_granted"],
     )
     dialogue = _make_dialogue_with_content(
@@ -299,7 +299,7 @@ async def test_execution_commit_roundtrip(servicer, server, channel):
     assert msg.HasField("execution_commit")
     ec = msg.execution_commit
     assert ec.machine_id == mid
-    assert ec.commit_summary == "条件充足。B3-cell-14で掘削開始する"
+    assert ec.commit_summary == "Conditions met; starting excavation at B3-cell-14"
     assert "zone_clear" in ec.conditions
     assert "reservation_granted" in ec.conditions
 
@@ -316,7 +316,7 @@ async def test_subgoal_complete_roundtrip(servicer, server, channel):
     subgoal = dialogue_pb2.SubgoalComplete(
         machine_id=mid,
         task_id="task-sg-01",
-        subgoal_description="10m³のうち4m³掘削完了",
+        subgoal_description="Excavated 4 m³ of 10 m³",
         progress_percent=40.0,
     )
     dialogue = _make_dialogue_with_content(
@@ -344,7 +344,7 @@ async def test_subgoal_complete_roundtrip(servicer, server, channel):
     assert msg.HasField("subgoal_complete")
     sg = msg.subgoal_complete
     assert sg.machine_id == mid
-    assert sg.subgoal_description == "10m³のうち4m³掘削完了"
+    assert sg.subgoal_description == "Excavated 4 m³ of 10 m³"
     assert sg.progress_percent == pytest.approx(40.0)
 
 
@@ -360,9 +360,9 @@ async def test_handover_request_roundtrip(servicer, server, channel):
     handover_req = dialogue_pb2.HandoverRequest(
         machine_id=mid,
         task_id="task-hr-01",
-        reason="作業エンベロープ内に人間検出",
+        reason="Human detected inside working envelope",
         severity=events_pb2.HANDOVER_SEVERITY_OPERATOR_REQUIRED,
-        recommended_action="テレオペレーションに切替",
+        recommended_action="Switch to teleoperation",
     )
     dialogue = _make_dialogue_with_content(
         mid, "task-hr-01",
@@ -389,6 +389,6 @@ async def test_handover_request_roundtrip(servicer, server, channel):
     assert msg.HasField("handover_request")
     hr = msg.handover_request
     assert hr.machine_id == mid
-    assert hr.reason == "作業エンベロープ内に人間検出"
+    assert hr.reason == "Human detected inside working envelope"
     assert hr.severity == events_pb2.HANDOVER_SEVERITY_OPERATOR_REQUIRED
-    assert hr.recommended_action == "テレオペレーションに切替"
+    assert hr.recommended_action == "Switch to teleoperation"

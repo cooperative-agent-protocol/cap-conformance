@@ -12,7 +12,7 @@ description: |
   Single excavator, one excavation zone whose slope_deg_max exceeds the
   construction.excavate_batch slope precondition. A precondition-aware dispatcher
   must refuse to start.
-instruction: "ZoneSteep を 5 m³ 掘削してください"
+instruction: "Excavate 5 m³ from ZoneSteep"
 
 initial_world:
   machines:

@@ -2,13 +2,16 @@
 # Copyright 2026 CAP Authors
 """Conformance tests for FleetMemberState's pose uncertainty and heading reference (RFC-0002, Core).
 
-FleetMemberState は他機の位置を流す。RFC-0002 は追加のみの 2 欄を足した:
-  - position_sigma_xy_m (optional double): 送り手の推定の水平 1σ。付いていない = 報告なし (0 m ではない)
-  - heading_reference (HeadingReference): pose.yaw が走行する体 (BASE) か旋回する上部 (UPPER) の向きか
-Core 適合の要件:
-  - 欄が無いメッセージは「報告なし」と分かる (presence なし、UNSPECIFIED)
-  - 明示した 0.0 は presence ありとして往復し、「報告なし」と区別できる
-  - 欄を知らない古い型は未知の欄として読み、書き直しても値を失わない (追加のみの互換)
+FleetMemberState broadcasts peer machine poses. RFC-0002 added two additive-only fields:
+  - position_sigma_xy_m (optional double): sender's estimated horizontal 1-sigma uncertainty.
+    Absent = not reported (NOT 0 m).
+  - heading_reference (HeadingReference): whether pose.yaw refers to the travelling undercarriage
+    (BASE) or the slewing upper structure (UPPER).
+Core conformance requirements:
+  - A message omitting these fields reads as "not reported" (no field presence, UNSPECIFIED).
+  - An explicit 0.0 round-trips with field presence intact and is distinguishable from "not reported".
+  - An older schema unaware of these fields preserves them as unknown fields across re-serialization
+    (additive-only compatibility).
 """
 
 from __future__ import annotations
@@ -28,7 +31,7 @@ def _member(**fields) -> world_model_pb2.FleetMemberState:
 
 
 def test_an_unreported_uncertainty_and_heading_read_as_not_reported():
-    """古い送り手のメッセージ: σ の presence が無く、向きの種類は UNSPECIFIED (受け手は 0 m と読まない)。"""
+    """Message from an older sender: sigma lacks presence and heading reference is UNSPECIFIED (not read as 0 m)."""
     m = world_model_pb2.FleetMemberState.FromString(_member().SerializeToString())
     assert not m.HasField("position_sigma_xy_m")
     assert m.heading_reference == world_model_pb2.HEADING_REFERENCE_UNSPECIFIED
@@ -36,7 +39,7 @@ def test_an_unreported_uncertainty_and_heading_read_as_not_reported():
 
 
 def test_a_reported_uncertainty_and_heading_round_trip_and_zero_is_reported():
-    """報告した σ と向きの種類は往復する。明示した 0.0 も presence ありで、「報告なし」と区別できる。"""
+    """Reported sigma and heading reference round-trip; an explicit 0.0 retains presence and differs from unreported."""
     m = world_model_pb2.FleetMemberState.FromString(
         _member(position_sigma_xy_m=0.03, heading_reference=world_model_pb2.HEADING_REFERENCE_UPPER)
         .SerializeToString())
@@ -83,7 +86,7 @@ def _old_fleet_member_type():
 
 
 def test_a_receiver_that_does_not_know_the_fields_keeps_them():
-    """追加のみの互換: 欄を知らない古い型で読み (未知の欄)、書き直しても、新しい型で読めば値が残る。"""
+    """Additive-only compatibility: reading and re-serializing via an older schema preserves unknown fields."""
     Old = _old_fleet_member_type()
     assert "position_sigma_xy_m" not in Old.DESCRIPTOR.fields_by_name
     wire = _member(position_sigma_xy_m=0.04, heading_reference=world_model_pb2.HEADING_REFERENCE_BASE).SerializeToString()
