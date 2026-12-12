@@ -316,7 +316,7 @@ async def test_subgoal_complete_roundtrip(servicer, server, channel):
     subgoal = dialogue_pb2.SubgoalComplete(
         machine_id=mid,
         task_id="task-sg-01",
-        subgoal_description="Excavated 4 m³ of 10 m³",
+        subgoal_description="Excavated 4 m3 out of 10 m3",
         progress_percent=40.0,
     )
     dialogue = _make_dialogue_with_content(
@@ -344,7 +344,7 @@ async def test_subgoal_complete_roundtrip(servicer, server, channel):
     assert msg.HasField("subgoal_complete")
     sg = msg.subgoal_complete
     assert sg.machine_id == mid
-    assert sg.subgoal_description == "Excavated 4 m³ of 10 m³"
+    assert sg.subgoal_description == "Excavated 4 m3 out of 10 m3"
     assert sg.progress_percent == pytest.approx(40.0)
 
 

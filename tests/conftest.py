@@ -304,7 +304,7 @@ def make_test_heartbeat(machine_id: str = "test-machine-01"):
 
 def make_test_heartbeat_with_entity_summary(
     machine_id: str = "test-machine-01",
-    summary: str = "Test machine: operating normally, fuel 100%",
+    summary: str = "Test machine: nominal operation, fuel 100%",
 ):
     """Create a Heartbeat with entity_state_summary for testing."""
     return machine_agent_pb2.Heartbeat(

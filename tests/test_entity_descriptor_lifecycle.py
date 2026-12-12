@@ -124,7 +124,7 @@ async def test_heartbeat_includes_entity_state_summary(servicer, server, channel
     mh = make_header(sender_id="hb-entity-01", receiver_id="site-agent-01")
 
     hb = make_test_heartbeat_with_entity_summary(
-        "hb-entity-01", "Test machine: operating normally, fuel 100%"
+        "hb-entity-01", "Test machine: nominal operation, fuel 100%"
     )
     hh = make_header(sender_id="hb-entity-01", receiver_id="site-agent-01")
 
@@ -145,4 +145,4 @@ async def test_heartbeat_includes_entity_state_summary(servicer, server, channel
     ]
     assert len(hb_frames) >= 1
     mid, frame = hb_frames[0]
-    assert frame.heartbeat.entity_state_summary == "Test machine: operating normally, fuel 100%"
+    assert frame.heartbeat.entity_state_summary == "Test machine: nominal operation, fuel 100%"

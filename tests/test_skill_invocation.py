@@ -2,14 +2,14 @@
 # Copyright 2026 CAP Authors
 """Conformance tests for SkillInvocation (RFC-0001, Core).
 
-CAP-Core's SkillInvocation is a domain-agnostic action envelope that carries
-domain-specific parameters via google.protobuf.Any. Core conformance requirements:
-  - Any Domain Pack's typed params round-trip through Any (preserving type_url and payload)
-  - Core can transport payloads without importing or interpreting domain types (identifiable via type_url string alone)
-  - metadata (map<string,string>) is free-form and kept separate from strongly typed typed_params
+CAP-Core's SkillInvocation is a domain-agnostic action envelope carrying domain-specific
+typed parameters inside google.protobuf.Any. Core conformance requirements:
+  - Typed parameters from any Domain Pack round-trip cleanly through Any (preserving type_url and payload).
+  - Core transports domain payloads without importing or interpreting domain schemas (identifiable via type_url).
+  - Free-form metadata (map<string,string>) remains distinct from structured typed_params.
 
-This allows new Domain Packs (Agriculture / Mining / Intralogistics / ...) to plug their
-own typed param messages into SkillInvocation.typed_params without modifying CAP-Core.
+New Domain Packs (Agriculture, Mining, Intralogistics, etc.) can plug their own typed
+parameter messages into SkillInvocation.typed_params without modifying CAP-Core.
 """
 
 from __future__ import annotations
@@ -18,13 +18,13 @@ from cap.v0.core import intent_pb2 as core_intent_pb2
 from cap.v0.core import skill_pb2
 
 # Use Construction Domain Pack typed params as an example domain payload
-# (Core itself does not need to know these types — verified by the domain-agnostic test below).
+# (Core itself remains unaware of these types, verified in the domain-agnostic test below).
 from cap.v0.domains.construction import intent_pb2 as construction_intents
 from cap.v0.domains.construction import skills_pb2 as construction
 
 
 def test_skill_invocation_round_trips_domain_typed_params_via_any():
-    """Domain typed params round-trip on the wire via SkillInvocation.typed_params (Any)."""
+    """Domain typed params round-trip over the wire inside SkillInvocation.typed_params (Any)."""
     params = construction.ExcavateBatchParams(
         target_zone_id="dig-A", target_volume_m3=9.0, max_cycles=3)
     inv = skill_pb2.SkillInvocation(
@@ -43,24 +43,21 @@ def test_skill_invocation_round_trips_domain_typed_params_via_any():
 
 
 def test_skill_invocation_core_is_domain_agnostic():
-    """A Core receiver can read skill_id and type_url without knowing (or unpacking) the domain type.
-
-    CAP-Core requires no changes when adding new domains; type_url identifies which domain and message type is carried.
-    """
+    """A Core receiver can inspect skill_id and type_url without importing or unpacking the domain schema."""
     params = construction.HaulRouteParams(
         source_zone_id="dig-A", dump_zone_id="dump-A", total_volume_m3=9.0)
     inv = skill_pb2.SkillInvocation(skill_id="construction.haul_route")
     inv.typed_params.Pack(params)
 
     inv2 = skill_pb2.SkillInvocation.FromString(inv.SerializeToString())
-    # Identify without importing/unpacking the domain type (via type_url string alone)
+    # Identify domain payload solely via type_url string without Unpack
     assert inv2.typed_params.type_url.endswith(
         "cap.v0.domains.construction.HaulRouteParams")
     assert inv2.skill_id == "construction.haul_route"
 
 
 def test_workorder_carries_typed_invocation_and_parameters_is_deprecated():
-    """WorkOrder.invocation (SkillInvocation) carries domain typed params while parameters is deprecated."""
+    """WorkOrder.invocation (SkillInvocation) carries domain typed params while string parameters is deprecated."""
     from cap.v0.core import site_agent_pb2
 
     wo = site_agent_pb2.WorkOrder(task_id="t1", target_machine_id="zx200", skill="excavate_batch")
@@ -73,13 +70,13 @@ def test_workorder_carries_typed_invocation_and_parameters_is_deprecated():
     out = construction.ExcavateBatchParams()
     wo2.invocation.typed_params.Unpack(out)
     assert out.target_volume_m3 == 9.0 and out.max_cycles == 3
-    # parameters is deprecated in RFC-0001 (typed parameters move to invocation.typed_params)
+    # parameters is deprecated under RFC-0001 in favor of invocation.typed_params
     fields = {f.name: f for f in site_agent_pb2.WorkOrder.DESCRIPTOR.fields}
     assert fields["parameters"].GetOptions().deprecated is True
 
 
 def test_skill_execution_carries_typed_invocation_and_parameters_is_deprecated():
-    """SkillExecution also carries a typed invocation while legacy string parameters is deprecated."""
+    """SkillExecution also carries typed invocation while legacy string parameters is deprecated."""
     execution = skill_pb2.SkillExecution(
         execution_id="exec-1",
         skill_id="construction.dump",
@@ -153,7 +150,7 @@ def test_construction_skill_params_round_trip_through_workorder_and_skill_execut
 
 
 def test_intent_domain_intent_round_trips_construction_payload_via_any():
-    """Intent.domain_intent (Any) carries domain-specific intents while keeping CAP-Core invariant."""
+    """Intent.domain_intent (Any) carries domain-specific intents without altering Core."""
     payload = construction_intents.DigIntent(
         target_volume_m3=3.0,
         bucket_capacity_m3=1.0,
@@ -177,7 +174,7 @@ def test_intent_domain_intent_round_trips_construction_payload_via_any():
 
 
 def test_legacy_core_construction_intent_arms_are_deprecated():
-    """v0 retains legacy core construction intents for wire compatibility while marking them deprecated in descriptors."""
+    """Legacy Core construction intent arms remain present in v0 descriptors but are marked deprecated."""
     legacy_message_names = [
         "DigIntent",
         "SwingIntent",
@@ -195,7 +192,7 @@ def test_legacy_core_construction_intent_arms_are_deprecated():
 
 
 def test_skill_invocation_metadata_is_freeform_and_separate():
-    """metadata is a free-form map<string,string>, distinct from strongly typed typed_params."""
+    """Free-form metadata map<string,string> is preserved independently of structured typed_params."""
     inv = skill_pb2.SkillInvocation(skill_id="construction.dump")
     inv.typed_params.Pack(construction.DumpParams(dump_zone_id="dump-A", volume_m3=3.0))
     inv.metadata["operator_note"] = "second cycle"

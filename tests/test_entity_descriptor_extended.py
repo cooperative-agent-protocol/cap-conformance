@@ -55,7 +55,7 @@ async def test_entity_property_update_propagation(servicer, server, channel):
                 entity_pb2.EntityProperty(key="fuel_percent", value="75.0", unit="%", dtype="float"),
                 entity_pb2.EntityProperty(key="bucket_load_m3", value="0.8", unit="m³", dtype="float"),
             ],
-            state_description="Excavating: fuel 75%, bucket 0.8 m³",
+            state_description="Excavating: fuel 75%, bucket 0.8 m3",
             updated_at=_now_ts(),
         ),
         update_reason="property_change",
@@ -99,7 +99,7 @@ async def test_entity_interaction_between_objects(servicer, server, channel):
         initiator_entity_id=machine_id,
         target_entity_id="zone_excavation",
         interaction_type="excavate",
-        description="Excavator performed excavation work in zone B3",
+        description="Excavator performing excavation in zone B3",
         timestamp=_now_ts(),
     )
     ih = make_header(sender_id=machine_id, receiver_id="site-agent-01")

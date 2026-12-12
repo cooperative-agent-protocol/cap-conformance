@@ -2,16 +2,15 @@
 # Copyright 2026 CAP Authors
 """Conformance tests for FleetMemberState's pose uncertainty and heading reference (RFC-0002, Core).
 
-FleetMemberState broadcasts peer machine poses. RFC-0002 added two additive-only fields:
+FleetMemberState streams peer machine poses. RFC-0002 adds two additive fields:
   - position_sigma_xy_m (optional double): sender's estimated horizontal 1-sigma uncertainty.
-    Absent = not reported (NOT 0 m).
-  - heading_reference (HeadingReference): whether pose.yaw refers to the travelling undercarriage
-    (BASE) or the slewing upper structure (UPPER).
+    Absent presence means "not reported" (distinct from 0 m).
+  - heading_reference (HeadingReference): whether pose.yaw refers to the mobile base (BASE)
+    or the slewing upper structure (UPPER).
 Core conformance requirements:
-  - A message omitting these fields reads as "not reported" (no field presence, UNSPECIFIED).
-  - An explicit 0.0 round-trips with field presence intact and is distinguishable from "not reported".
-  - An older schema unaware of these fields preserves them as unknown fields across re-serialization
-    (additive-only compatibility).
+  - Messages omitting the fields report absence (no presence, UNSPECIFIED).
+  - Explicit 0.0 round-trips with field presence, distinguishable from unreported.
+  - Older descriptors unaware of the fields preserve unknown fields across parse/serialize.
 """
 
 from __future__ import annotations
@@ -31,7 +30,7 @@ def _member(**fields) -> world_model_pb2.FleetMemberState:
 
 
 def test_an_unreported_uncertainty_and_heading_read_as_not_reported():
-    """Message from an older sender: sigma lacks presence and heading reference is UNSPECIFIED (not read as 0 m)."""
+    """Legacy sender message: no sigma field presence and heading_reference is UNSPECIFIED (not read as 0 m)."""
     m = world_model_pb2.FleetMemberState.FromString(_member().SerializeToString())
     assert not m.HasField("position_sigma_xy_m")
     assert m.heading_reference == world_model_pb2.HEADING_REFERENCE_UNSPECIFIED
@@ -39,7 +38,7 @@ def test_an_unreported_uncertainty_and_heading_read_as_not_reported():
 
 
 def test_a_reported_uncertainty_and_heading_round_trip_and_zero_is_reported():
-    """Reported sigma and heading reference round-trip; an explicit 0.0 retains presence and differs from unreported."""
+    """Reported sigma and heading reference round-trip; explicit 0.0 retains presence vs. unreported."""
     m = world_model_pb2.FleetMemberState.FromString(
         _member(position_sigma_xy_m=0.03, heading_reference=world_model_pb2.HEADING_REFERENCE_UPPER)
         .SerializeToString())
@@ -86,7 +85,7 @@ def _old_fleet_member_type():
 
 
 def test_a_receiver_that_does_not_know_the_fields_keeps_them():
-    """Additive-only compatibility: reading and re-serializing via an older schema preserves unknown fields."""
+    """Additive forward compatibility: parsing and re-serializing via pre-RFC-0002 schema preserves unknown fields."""
     Old = _old_fleet_member_type()
     assert "position_sigma_xy_m" not in Old.DESCRIPTOR.fields_by_name
     wire = _member(position_sigma_xy_m=0.04, heading_reference=world_model_pb2.HEADING_REFERENCE_BASE).SerializeToString()
