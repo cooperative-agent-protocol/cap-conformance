@@ -18,13 +18,12 @@ import logging
 import statistics
 import time
 import resource as resource_mod
-from typing import Any
 
 import grpc
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, machine_agent_pb2, events_pb2
+from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, machine_agent_pb2
 from cap_sdk.server import CapRuntimeServicer, serve
-from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat, wrap_progress_event
+from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
 
 logger = logging.getLogger(__name__)
 

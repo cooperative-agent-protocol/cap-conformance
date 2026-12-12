@@ -23,7 +23,7 @@ from cap_sdk.frame import make_header
 # Skip if aiomqtt not available
 aiomqtt = pytest.importorskip("aiomqtt", reason="aiomqtt not installed")
 
-from cap_sdk.transport.mqtt_adapter import MqttTransportAdapter, MqttTransportConfig
+from cap_sdk.transport.mqtt_adapter import MqttTransportAdapter, MqttTransportConfig  # noqa: E402
 
 
 def _make_manifest_frame(machine_id: str) -> runtime_pb2.CapFrame:

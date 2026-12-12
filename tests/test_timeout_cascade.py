@@ -8,13 +8,11 @@ Tests heartbeat timeout detection and its consequences.
 from __future__ import annotations
 
 import asyncio
-import time
 
 import grpc
 import pytest
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc
-from cap_sdk.server import CapRuntimeServicer, DEFAULT_HEARTBEAT_TIMEOUT
+from cap.v0.core import runtime_pb2_grpc
 from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
 from .conftest import make_test_manifest, make_test_heartbeat
 

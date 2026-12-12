@@ -11,14 +11,12 @@ Validates that:
 from __future__ import annotations
 
 import asyncio
-import time
 
 import grpc
 import pytest
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2
+from cap.v0.core import runtime_pb2_grpc, common_pb2
 from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
-from cap_sdk.server import DEFAULT_HEARTBEAT_TIMEOUT
 from .conftest import make_test_manifest, make_test_heartbeat
 
 MACHINE_ID = "test-excavator-hb"

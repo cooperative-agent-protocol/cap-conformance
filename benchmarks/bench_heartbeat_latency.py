@@ -18,8 +18,8 @@ import time
 
 import grpc
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, machine_agent_pb2
-from cap_sdk.server import CapRuntimeServicer, serve
+from cap.v0.core import runtime_pb2_grpc, common_pb2, machine_agent_pb2
+from cap_sdk.server import CapRuntimeServicer
 from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
 
 
@@ -118,7 +118,7 @@ async def main():
     results = await run_benchmark(iterations=args.iterations)
 
     print(f"\n{'─' * 50}")
-    print(f"Heartbeat Latency Benchmark Results")
+    print("Heartbeat Latency Benchmark Results")
     print(f"{'─' * 50}")
     for key, value in results.items():
         if isinstance(value, float):

@@ -33,9 +33,7 @@ implementation. This is the abstraction that makes cap-conformance
 
 from __future__ import annotations
 
-import asyncio
 import uuid
-from typing import AsyncIterator
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
@@ -45,8 +43,7 @@ import pytest_asyncio
 from google.protobuf.timestamp_pb2 import Timestamp
 
 from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, machine_agent_pb2, entity_pb2, dialogue_pb2
-from cap_sdk.server import CapRuntimeServicer, serve
-from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
+from cap_sdk.server import CapRuntimeServicer
 
 
 def pytest_addoption(parser):

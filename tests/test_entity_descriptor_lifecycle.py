@@ -14,10 +14,9 @@ import asyncio
 from datetime import datetime, timezone
 
 import pytest
-import pytest_asyncio
 from google.protobuf.timestamp_pb2 import Timestamp
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, machine_agent_pb2, entity_pb2
+from cap.v0.core import runtime_pb2_grpc, entity_pb2
 from cap_sdk.frame import (
     make_header,
     wrap_capability_manifest,

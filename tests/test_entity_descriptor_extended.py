@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 import pytest
 from google.protobuf.timestamp_pb2 import Timestamp
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, entity_pb2, common_pb2
+from cap.v0.core import runtime_pb2_grpc, entity_pb2
 from cap_sdk.frame import (
     make_header,
     wrap_capability_manifest,

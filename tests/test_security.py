@@ -8,24 +8,19 @@ Conformance Level 2 (TLS) and Level 3 (mTLS + RBAC).
 
 from __future__ import annotations
 
-import asyncio
 import tempfile
-import uuid
 from pathlib import Path
 
-import grpc
 import pytest
 import pytest_asyncio
 
 from cap.v0.core import (
     runtime_pb2,
-    runtime_pb2_grpc,
     common_pb2,
-    machine_agent_pb2,
     site_agent_pb2,
 )
 from cap_sdk.server import CapRuntimeServicer, serve_secure
-from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
+from cap_sdk.frame import make_header
 from cap_sdk.security.cert_gen import (
     generate_site_ca,
     generate_server_cert,

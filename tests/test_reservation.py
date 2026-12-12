@@ -9,12 +9,11 @@ re-request after terminal states.
 from __future__ import annotations
 
 import asyncio
-import time
 
 import grpc
 import pytest
 
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, events_pb2, site_agent_pb2
+from cap.v0.core import runtime_pb2, runtime_pb2_grpc, site_agent_pb2
 from cap_sdk.frame import make_header, wrap_capability_manifest
 from .conftest import make_test_manifest
 
@@ -114,7 +113,7 @@ async def test_reservation_release_after_grant(servicer, server, channel):
     response to send, subsequent request messages may not be processed.
     This is a test infrastructure limitation, not a protocol issue.
     """
-    stub = runtime_pb2_grpc.CapRuntimeServiceStub(channel)
+    _ = runtime_pb2_grpc.CapRuntimeServiceStub(channel)
     machine_id = "res-test-03"
 
     # Verify ReservationRelease message structure is valid by constructing it
