@@ -15,9 +15,8 @@ Core conformance requirements:
 
 from __future__ import annotations
 
-from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
-
 from cap.v0.core import common_pb2, world_model_pb2
+from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
 
 
 def _member(**fields) -> world_model_pb2.FleetMemberState:

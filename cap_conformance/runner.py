@@ -32,7 +32,6 @@ from cap_conformance.schema import (
 )
 from cap_conformance.taxonomy import FailureLabel
 
-
 # --- Raw outcome (between backend and evaluator) ------------------------
 
 

@@ -17,10 +17,9 @@ import statistics
 import time
 
 import grpc
-
-from cap.v0.core import runtime_pb2_grpc, common_pb2, machine_agent_pb2
-from cap_sdk.server import CapRuntimeServicer
+from cap.v0.core import common_pb2, machine_agent_pb2, runtime_pb2_grpc
 from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_heartbeat
+from cap_sdk.server import CapRuntimeServicer
 
 
 async def run_benchmark(iterations: int = 100, port: int = 0) -> dict:
@@ -63,7 +62,7 @@ async def run_benchmark(iterations: int = 100, port: int = 0) -> dict:
                 yield wrap_capability_manifest(header, manifest)
 
                 # Send heartbeats
-                for i in range(iterations):
+                for _i in range(iterations):
                     header = make_header(sender_id=machine_id, receiver_id="site-agent-01")
                     hb = machine_agent_pb2.Heartbeat(
                         machine_id=machine_id,

@@ -23,7 +23,8 @@ import asyncio
 import logging
 import sys
 from abc import ABC, abstractmethod
-from typing import Any, AsyncIterator
+from collections.abc import AsyncIterator
+from typing import Any
 
 from cap.v0.core import runtime_pb2
 
@@ -109,13 +110,16 @@ class MqttTransportClient(TransportClient):
 
     async def connect(self) -> None:
         try:
-            from cap_sdk.transport.mqtt_adapter import MqttTransportAdapter, MqttTransportConfig  # noqa: PLC0415
+            from cap_sdk.transport.mqtt_adapter import (  # noqa: PLC0415
+                MqttTransportAdapter,
+                MqttTransportConfig,
+            )
             config = MqttTransportConfig(broker=self._broker, port=self._port, site_id=self._site_id)
             self._adapter = MqttTransportAdapter(config)
             await self._adapter.connect()
             self._adapter.on_frame = lambda frame: self._received.append(frame)
-        except ImportError:
-            raise RuntimeError("aiomqtt not installed. Run: pip install aiomqtt")
+        except ImportError as err:
+            raise RuntimeError("aiomqtt not installed. Run: pip install aiomqtt") from err
 
     async def send_frame(self, frame: runtime_pb2.CapFrame) -> None:
         if self._adapter:

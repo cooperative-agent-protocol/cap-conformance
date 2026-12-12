@@ -11,9 +11,9 @@ import asyncio
 
 import grpc
 import pytest
-
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, events_pb2
+from cap.v0.core import common_pb2, events_pb2, runtime_pb2, runtime_pb2_grpc
 from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_handover_event
+
 from .conftest import make_test_manifest
 
 

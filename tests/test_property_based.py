@@ -26,7 +26,6 @@ from __future__ import annotations
 import random
 
 import pytest
-
 from cap.v0.core import common_pb2, runtime_pb2
 from cap_sdk.frame import make_header
 from cap_sdk.validator import validate_frame, validate_state_transition

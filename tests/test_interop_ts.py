@@ -24,10 +24,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
-
-from cap.v0.core import runtime_pb2, common_pb2, machine_agent_pb2
+from cap.v0.core import common_pb2, machine_agent_pb2, runtime_pb2
 from cap_sdk.frame import make_header
-
 
 # Locate the interop test script
 _REPO_ROOT = Path(__file__).resolve().parents[2]

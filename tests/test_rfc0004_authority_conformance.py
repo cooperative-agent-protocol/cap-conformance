@@ -4,13 +4,14 @@
 
 from __future__ import annotations
 
-import cap_conformance
 import numpy as np
 from cap_sdk.authority import codec, kernel, node
 from cap_sdk.authority.cells import Grid
 from cap_sdk.authority.journal import Journal
 from cap_sdk.authority.sieve import Lapsed, Tolerance, VoxelGrid, build_disc_model, certify
 from cap_sdk.authority.witness import ObserverCandidate, plan_active_witness
+
+import cap_conformance
 
 
 def test_cap_conformance_package_exports_vocabulary():

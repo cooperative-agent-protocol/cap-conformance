@@ -22,19 +22,19 @@ import asyncio
 import uuid
 
 import pytest
-
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, events_pb2
+from cap.v0.core import common_pb2, events_pb2, runtime_pb2, runtime_pb2_grpc
 from cap_sdk.frame import (
     make_header,
     wrap_capability_manifest,
-    wrap_heartbeat,
-    wrap_reservation_request,
-    wrap_reservation_release,
-    wrap_safety_event,
     wrap_handover_event,
+    wrap_heartbeat,
     wrap_progress_event,
+    wrap_reservation_release,
+    wrap_reservation_request,
+    wrap_safety_event,
 )
-from .conftest import make_test_manifest, make_test_heartbeat, make_test_dialogue
+
+from .conftest import make_test_dialogue, make_test_heartbeat, make_test_manifest
 
 
 class MachineSession:

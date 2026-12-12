@@ -13,24 +13,22 @@ from pathlib import Path
 
 import pytest
 import pytest_asyncio
-
 from cap.v0.core import (
-    runtime_pb2,
     common_pb2,
+    runtime_pb2,
     site_agent_pb2,
 )
-from cap_sdk.server import CapRuntimeServicer, serve_secure
 from cap_sdk.frame import make_header
 from cap_sdk.security.cert_gen import (
-    generate_site_ca,
-    generate_server_cert,
     generate_machine_cert,
+    generate_server_cert,
+    generate_site_ca,
     write_pem,
 )
 from cap_sdk.security.rbac import RBACEnforcer, Role
+from cap_sdk.server import CapRuntimeServicer, serve_secure
 
-from .conftest import make_test_manifest, make_test_heartbeat
-
+from .conftest import make_test_heartbeat, make_test_manifest
 
 # ─── Fixtures ─────────────────────────────────────────────────────────
 
@@ -219,7 +217,7 @@ class TestCertificateGeneration:
         assert cn == "test-machine-01"
 
     def test_server_cert_has_san(self, cert_dir):
-        from cryptography.x509 import load_pem_x509_certificate, SubjectAlternativeName, DNSName
+        from cryptography.x509 import DNSName, SubjectAlternativeName, load_pem_x509_certificate
         cert_pem = (cert_dir / "server.pem").read_bytes()
         cert = load_pem_x509_certificate(cert_pem)
         san = cert.extensions.get_extension_for_class(SubjectAlternativeName)
@@ -227,7 +225,7 @@ class TestCertificateGeneration:
         assert "localhost" in dns_names
 
     def test_machine_cert_has_client_auth_eku(self, cert_dir):
-        from cryptography.x509 import load_pem_x509_certificate, ExtendedKeyUsage
+        from cryptography.x509 import ExtendedKeyUsage, load_pem_x509_certificate
         from cryptography.x509.oid import ExtendedKeyUsageOID
         cert_pem = (cert_dir / "machine-01.pem").read_bytes()
         cert = load_pem_x509_certificate(cert_pem)

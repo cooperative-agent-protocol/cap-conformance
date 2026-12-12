@@ -12,10 +12,10 @@ import uuid
 
 import grpc
 import pytest
+from cap.v0.core import dialogue_pb2, runtime_pb2_grpc
+from cap_sdk.frame import make_header, wrap_agent_dialogue, wrap_capability_manifest
 
-from cap.v0.core import runtime_pb2_grpc, dialogue_pb2
-from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_agent_dialogue
-from .conftest import make_test_manifest, make_test_dialogue
+from .conftest import make_test_dialogue, make_test_manifest
 
 
 @pytest.mark.asyncio

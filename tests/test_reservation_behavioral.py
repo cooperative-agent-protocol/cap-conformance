@@ -17,10 +17,10 @@ import asyncio
 
 import grpc
 import pytest
-
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, machine_agent_pb2, site_agent_pb2, events_pb2
+from cap.v0.core import events_pb2, machine_agent_pb2, runtime_pb2, runtime_pb2_grpc, site_agent_pb2
 from cap_sdk.frame import make_header, wrap_capability_manifest
 from cap_sdk.reservation import ReservationManager
+
 from .conftest import make_test_manifest
 
 _STATE = events_pb2.ReservationStatus.ReservationState

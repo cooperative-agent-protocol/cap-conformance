@@ -40,10 +40,9 @@ from urllib.parse import urlparse
 import grpc
 import pytest
 import pytest_asyncio
-from google.protobuf.timestamp_pb2 import Timestamp
-
-from cap.v0.core import runtime_pb2, runtime_pb2_grpc, common_pb2, machine_agent_pb2, entity_pb2, dialogue_pb2
+from cap.v0.core import common_pb2, dialogue_pb2, entity_pb2, machine_agent_pb2, runtime_pb2, runtime_pb2_grpc
 from cap_sdk.server import CapRuntimeServicer
+from google.protobuf.timestamp_pb2 import Timestamp
 
 
 def pytest_addoption(parser):

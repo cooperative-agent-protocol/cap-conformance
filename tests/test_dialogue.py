@@ -16,11 +16,11 @@ import uuid
 from datetime import datetime, timezone
 
 import pytest
+from cap.v0.core import dialogue_pb2, events_pb2, runtime_pb2_grpc
+from cap_sdk.frame import make_header, wrap_agent_dialogue, wrap_capability_manifest
 from google.protobuf.timestamp_pb2 import Timestamp
 
-from cap.v0.core import runtime_pb2_grpc, dialogue_pb2, events_pb2
-from cap_sdk.frame import make_header, wrap_capability_manifest, wrap_agent_dialogue
-from .conftest import make_test_manifest, make_test_dialogue
+from .conftest import make_test_dialogue, make_test_manifest
 
 
 def _now_ts() -> Timestamp:
@@ -106,7 +106,7 @@ async def test_dialogue_provenance_present(servicer, server, channel):
     ]
     assert len(dlg_frames) >= 1
 
-    for mid, frame in dlg_frames:
+    for _mid, frame in dlg_frames:
         dlg = frame.agent_dialogue
         for msg in dlg.messages:
             assert msg.HasField("provenance"), "DialogueMessage must have provenance"

@@ -14,16 +14,16 @@ import asyncio
 from datetime import datetime, timezone
 
 import pytest
-from google.protobuf.timestamp_pb2 import Timestamp
-
-from cap.v0.core import runtime_pb2_grpc, entity_pb2
+from cap.v0.core import entity_pb2, runtime_pb2_grpc
 from cap_sdk.frame import (
     make_header,
     wrap_capability_manifest,
-    wrap_heartbeat,
     wrap_entity_state_update,
+    wrap_heartbeat,
 )
-from .conftest import make_test_manifest_with_entity, make_test_heartbeat_with_entity_summary
+from google.protobuf.timestamp_pb2 import Timestamp
+
+from .conftest import make_test_heartbeat_with_entity_summary, make_test_manifest_with_entity
 
 
 def _now_ts() -> Timestamp:

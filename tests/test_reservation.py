@@ -12,9 +12,9 @@ import asyncio
 
 import grpc
 import pytest
-
 from cap.v0.core import runtime_pb2, runtime_pb2_grpc, site_agent_pb2
 from cap_sdk.frame import make_header, wrap_capability_manifest
+
 from .conftest import make_test_manifest
 
 
